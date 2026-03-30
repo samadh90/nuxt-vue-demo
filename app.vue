@@ -50,7 +50,7 @@ watch(
         </li>
         <li>
           <NuxtLink
-            to="/notifications"
+            to="/messages"
             active-class="!text-nuxt"
             class="relative inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
           >

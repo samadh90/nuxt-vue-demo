@@ -1,6 +1,6 @@
 # nuxt-vue-demo
 
-A full-stack demo app built with **Nuxt 3**, **Vue 3**, **Tailwind CSS** and **Prisma** (SQLite). Features a Tasks CRUD, a Contact form, and a Notifications inbox — all secured by a Bearer token.
+A full-stack demo app built with **Nuxt 3**, **Vue 3**, **Tailwind CSS** and **Prisma** (SQLite). Features a Tasks CRUD, a Contact form, and a Messages inbox — all secured by a Bearer token.
 
 ## Stack
 
@@ -20,8 +20,8 @@ A full-stack demo app built with **Nuxt 3**, **Vue 3**, **Tailwind CSS** and **P
 │   ├── about.vue           # About
 │   ├── services.vue        # Services
 │   ├── tasks.vue           # Tasks CRUD
-│   ├── contact.vue         # Contact form + message list
-│   └── notifications.vue   # Notifications inbox (read/reply)
+│   ├── contact.vue         # Contact form
+│   └── messages.vue        # Messages inbox (read/reply)
 ├── composables/
 │   └── useApi.ts           # Typed fetch helpers (get, post, patch, del)
 ├── server/
@@ -88,14 +88,17 @@ All routes are protected by a `Authorization: Bearer <API_SECRET>` header.
 
 ## Scripts
 
-| Command                   | Description                      |
-| ------------------------- | -------------------------------- |
-| `npm run dev`             | Start development server         |
-| `npm run build`           | Build for production             |
-| `npm run preview`         | Preview production build         |
-| `npm run generate`        | Generate static site             |
-| `npm run db:generate`     | Regenerate Prisma client         |
-| `npm run db:migrate`      | Run Prisma migrations (dev)      |
-| `npm run db:migrate:prod` | Deploy migrations (production)   |
-| `npm run db:reset`        | Reset DB and re-apply migrations |
-| `npm run db:studio`       | Open Prisma Studio               |
+| Command                   | Description                          |
+| ------------------------- | ------------------------------------ |
+| `npm run dev`             | Kill port 3000 then start dev server |
+| `npm run build`           | Build for production                 |
+| `npm run preview`         | Preview production build             |
+| `npm run generate`        | Generate static site                 |
+| `npm run format`          | Format all files with Prettier       |
+| `npm run format:check`    | Check formatting without writing     |
+| `npm run db:generate`     | Regenerate Prisma client             |
+| `npm run db:migrate`      | Run Prisma migrations (dev)          |
+| `npm run db:migrate:prod` | Deploy migrations (production)       |
+| `npm run db:reset`        | Reset DB and re-apply migrations     |
+| `npm run db:seed`         | Seed the database                    |
+| `npm run db:studio`       | Open Prisma Studio                   |
