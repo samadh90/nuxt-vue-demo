@@ -29,3 +29,11 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 !.vscode/launch.json
+
+# Generated / local db
+generated/
+dev.db
+*.db
+
+# Claude
+.claude/
