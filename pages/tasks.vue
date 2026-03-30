@@ -28,7 +28,8 @@ async function createTask() {
 
 // --- Toggle done ---
 async function toggleDone(task: Task) {
-  await api.patch(`/api/tasks/${task.id}`, { done: !task.done })
+  task.done = !task.done // optimistic update
+  await api.patch(`/api/tasks/${task.id}`, { done: task.done })
   await refresh()
 }
 
@@ -95,8 +96,10 @@ const remaining = computed(() => tasks.value?.filter((t) => !t.done).length ?? 0
       >
         <!-- Checkbox -->
         <button
-          class="flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-md border border-neutral-600 bg-transparent transition-all"
-          :class="task.done ? 'border-nuxt bg-nuxt text-[#0f0f0f]' : 'hover:border-nuxt'"
+          class="flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-md border transition-all"
+          :class="
+            task.done ? 'border-nuxt bg-nuxt text-[#0f0f0f]' : 'border-neutral-600 bg-transparent hover:border-nuxt'
+          "
           @click="toggleDone(task)"
         >
           <svg

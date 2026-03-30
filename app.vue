@@ -1,13 +1,18 @@
 <script setup lang="ts">
 const api = useApi()
-const { data: contacts, refresh } = await api.get<{ read: boolean }[]>('/api/contacts')
+const { data: contacts, refresh: refreshContacts } = await api.get<{ read: boolean }[]>('/api/contacts')
+const { data: tasks, refresh: refreshTasks } = await api.get<{ done: boolean }[]>('/api/tasks')
 const unreadCount = computed(() => contacts.value?.filter((c) => !c.read).length ?? 0)
+const undoneCount = computed(() => tasks.value?.filter((t) => !t.done).length ?? 0)
 
-// Refresh when navigating back to keep badge up to date
+// Refresh when navigating back to keep badges up to date
 const route = useRoute()
 watch(
   () => route.path,
-  () => refresh(),
+  () => {
+    refreshContacts()
+    refreshTasks()
+  },
 )
 </script>
 
@@ -34,22 +39,7 @@ watch(
             >Services</NuxtLink
           >
         </li>
-        <li>
-          <NuxtLink
-            to="/about"
-            active-class="!text-nuxt"
-            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
-            >About</NuxtLink
-          >
-        </li>
-        <li>
-          <NuxtLink
-            to="/tasks"
-            active-class="!text-nuxt"
-            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
-            >Tasks</NuxtLink
-          >
-        </li>
+
         <li>
           <NuxtLink
             to="/contact"
@@ -64,13 +54,35 @@ watch(
             active-class="!text-nuxt"
             class="relative inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
           >
-            Notifications
+            Messages
             <span
               v-if="unreadCount > 0"
               class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white"
               >{{ unreadCount }}</span
             >
           </NuxtLink>
+        </li>
+        <li>
+          <NuxtLink
+            to="/tasks"
+            active-class="!text-nuxt"
+            class="relative inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+          >
+            Tasks
+            <span
+              v-if="undoneCount > 0"
+              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white"
+              >{{ undoneCount }}</span
+            >
+          </NuxtLink>
+        </li>
+        <li>
+          <NuxtLink
+            to="/about"
+            active-class="!text-nuxt"
+            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+            >About</NuxtLink
+          >
         </li>
       </ul>
     </nav>
