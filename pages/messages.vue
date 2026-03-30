@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ title: 'Notifications' })
+definePageMeta({ title: 'Messages' })
 
 interface Contact {
   id: number
@@ -59,7 +59,7 @@ const unread = computed(() => contacts.value?.filter((c) => !c.read).length ?? 0
 <template>
   <div>
     <header class="mb-10">
-      <h1 class="mb-2 text-4xl font-extrabold tracking-tight">Notifications</h1>
+      <h1 class="mb-2 text-4xl font-extrabold tracking-tight">Messages</h1>
       <p class="text-sm text-neutral-500">{{ unread }} unread</p>
     </header>
 
@@ -129,7 +129,7 @@ const unread = computed(() => contacts.value?.filter((c) => !c.read).length ?? 0
     </ul>
 
     <p v-else class="rounded-xl border border-dashed border-neutral-800 py-12 text-center text-sm text-neutral-600">
-      No notifications.
+      No messages.
     </p>
   </div>
 </template>
