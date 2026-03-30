@@ -59,27 +59,27 @@ async function deleteTask(id: number) {
   await refresh()
 }
 
-const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
+const remaining = computed(() => tasks.value?.filter((t) => !t.done).length ?? 0)
 </script>
 
 <template>
   <div>
     <header class="mb-8">
-      <h1 class="text-4xl font-extrabold tracking-tight mb-1">Task <span class="text-nuxt">Manager</span></h1>
-      <p class="text-neutral-500 text-sm">{{ remaining }} task{{ remaining !== 1 ? 's' : '' }} remaining</p>
+      <h1 class="mb-1 text-4xl font-extrabold tracking-tight">Task <span class="text-nuxt">Manager</span></h1>
+      <p class="text-sm text-neutral-500">{{ remaining }} task{{ remaining !== 1 ? 's' : '' }} remaining</p>
     </header>
 
     <!-- Create form -->
-    <form class="flex gap-3 mb-8" @submit.prevent="createTask">
+    <form class="mb-8 flex gap-3" @submit.prevent="createTask">
       <input
         v-model="newTitle"
-        class="flex-1 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-200 text-sm px-4 py-2.5 outline-none focus:border-nuxt transition-colors disabled:opacity-50 placeholder-neutral-600"
+        class="flex-1 rounded-lg border border-neutral-800 bg-neutral-900 px-4 py-2.5 text-sm text-neutral-200 placeholder-neutral-600 outline-none transition-colors focus:border-nuxt disabled:opacity-50"
         placeholder="Add a new task…"
         :disabled="creating"
       />
       <button
         type="submit"
-        class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-nuxt text-[#0f0f0f] hover:bg-nuxt-light transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        class="rounded-lg bg-nuxt px-5 py-2.5 text-sm font-semibold text-[#0f0f0f] transition-colors hover:bg-nuxt-light disabled:cursor-not-allowed disabled:opacity-40"
         :disabled="creating || !newTitle.trim()"
       >
         {{ creating ? '…' : '+ Add' }}
@@ -91,15 +91,22 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
       <li
         v-for="task in tasks"
         :key="task.id"
-        class="group flex items-center gap-3 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3.5 hover:border-neutral-700 transition-colors"
+        class="group flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3.5 transition-colors hover:border-neutral-700"
       >
         <!-- Checkbox -->
         <button
-          class="flex-shrink-0 w-[22px] h-[22px] rounded-md border border-neutral-600 bg-transparent flex items-center justify-center transition-all"
-          :class="task.done ? 'bg-nuxt border-nuxt text-[#0f0f0f]' : 'hover:border-nuxt'"
+          class="flex h-[22px] w-[22px] flex-shrink-0 items-center justify-center rounded-md border border-neutral-600 bg-transparent transition-all"
+          :class="task.done ? 'border-nuxt bg-nuxt text-[#0f0f0f]' : 'hover:border-nuxt'"
           @click="toggleDone(task)"
         >
-          <svg v-if="task.done" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" class="w-3 h-3">
+          <svg
+            v-if="task.done"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            class="h-3 w-3"
+          >
             <path d="M3 8l3.5 3.5L13 5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
@@ -107,8 +114,8 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
         <!-- Title / inline edit -->
         <span
           v-if="editingId !== task.id"
-          class="flex-1 text-sm cursor-text select-none"
-          :class="task.done ? 'line-through text-neutral-600' : 'text-neutral-200'"
+          class="flex-1 cursor-text select-none text-sm"
+          :class="task.done ? 'text-neutral-600 line-through' : 'text-neutral-200'"
           @dblclick="startEdit(task)"
         >
           {{ task.title }}
@@ -116,7 +123,7 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
         <input
           v-else
           v-model="editTitle"
-          class="flex-1 bg-neutral-800 border border-neutral-700 rounded-md text-neutral-200 text-sm px-2.5 py-1 outline-none focus:border-nuxt transition-colors"
+          class="flex-1 rounded-md border border-neutral-700 bg-neutral-800 px-2.5 py-1 text-sm text-neutral-200 outline-none transition-colors focus:border-nuxt"
           autofocus
           @keyup.enter="saveEdit(task)"
           @keyup.escape="cancelEdit"
@@ -124,31 +131,31 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
         />
 
         <!-- Actions -->
-        <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+        <div class="flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
           <button
             v-if="editingId !== task.id"
-            class="w-[30px] h-[30px] rounded-md border border-neutral-800 text-neutral-600 flex items-center justify-center hover:border-neutral-600 hover:text-neutral-300 transition-all"
+            class="flex h-[30px] w-[30px] items-center justify-center rounded-md border border-neutral-800 text-neutral-600 transition-all hover:border-neutral-600 hover:text-neutral-300"
             title="Edit"
             @click="startEdit(task)"
           >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5">
-              <path d="M11 2l3 3-8 8H3v-3l8-8z" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5">
+              <path d="M11 2l3 3-8 8H3v-3l8-8z" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
           <button
-            class="w-[30px] h-[30px] rounded-md border border-neutral-800 text-neutral-600 flex items-center justify-center hover:border-red-700 hover:text-red-500 transition-all"
+            class="flex h-[30px] w-[30px] items-center justify-center rounded-md border border-neutral-800 text-neutral-600 transition-all hover:border-red-700 hover:text-red-500"
             title="Delete"
             @click="deleteTask(task.id)"
           >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5">
-              <path d="M3 4h10M6 4V2h4v2M5 4l.5 9h5L11 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" class="h-3.5 w-3.5">
+              <path d="M3 4h10M6 4V2h4v2M5 4l.5 9h5L11 4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
         </div>
       </li>
     </ul>
 
-    <p v-else class="text-center text-neutral-600 text-sm border border-dashed border-neutral-800 rounded-xl py-12">
+    <p v-else class="rounded-xl border border-dashed border-neutral-800 py-12 text-center text-sm text-neutral-600">
       No tasks yet. Add one above!
     </p>
   </div>

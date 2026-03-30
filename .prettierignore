@@ -1,0 +1,13 @@
+# Nuxt build outputs
+.nuxt/
+.output/
+dist/
+
+# Dependencies
+node_modules/
+
+# Generated
+generated/
+
+# DB
+*.db

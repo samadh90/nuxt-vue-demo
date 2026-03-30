@@ -1,41 +1,85 @@
 <script setup lang="ts">
 const api = useApi()
 const { data: contacts, refresh } = await api.get<{ read: boolean }[]>('/api/contacts')
-const unreadCount = computed(() => contacts.value?.filter(c => !c.read).length ?? 0)
+const unreadCount = computed(() => contacts.value?.filter((c) => !c.read).length ?? 0)
 
 // Refresh when navigating back to keep badge up to date
 const route = useRoute()
-watch(() => route.path, () => refresh())
+watch(
+  () => route.path,
+  () => refresh(),
+)
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0f0f0f] text-neutral-200 font-sans">
-    <nav class="sticky top-0 z-50 flex items-center justify-between px-8 py-4 bg-neutral-900 border-b border-neutral-800">
-      <NuxtLink to="/" class="text-xl font-bold text-nuxt tracking-tight">NuxtDemo</NuxtLink>
-      <ul class="flex gap-8 list-none">
-        <li><NuxtLink to="/" exact-active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Home</NuxtLink></li>
-        <li><NuxtLink to="/services" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Services</NuxtLink></li>
-        <li><NuxtLink to="/about" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">About</NuxtLink></li>
-        <li><NuxtLink to="/tasks" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Tasks</NuxtLink></li>
-        <li><NuxtLink to="/contact" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Contact</NuxtLink></li>
+  <div class="min-h-screen bg-[#0f0f0f] font-sans text-neutral-200">
+    <nav
+      class="sticky top-0 z-50 flex items-center justify-between border-b border-neutral-800 bg-neutral-900 px-8 py-4"
+    >
+      <NuxtLink to="/" class="text-xl font-bold tracking-tight text-nuxt">NuxtDemo</NuxtLink>
+      <ul class="flex list-none gap-8">
         <li>
-          <NuxtLink to="/notifications" active-class="!text-nuxt" class="relative inline-flex items-center gap-1.5 text-neutral-400 hover:text-neutral-100 text-sm transition-colors">
+          <NuxtLink
+            to="/"
+            exact-active-class="!text-nuxt"
+            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+            >Home</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink
+            to="/services"
+            active-class="!text-nuxt"
+            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+            >Services</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink
+            to="/about"
+            active-class="!text-nuxt"
+            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+            >About</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink
+            to="/tasks"
+            active-class="!text-nuxt"
+            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+            >Tasks</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink
+            to="/contact"
+            active-class="!text-nuxt"
+            class="text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+            >Contact</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink
+            to="/notifications"
+            active-class="!text-nuxt"
+            class="relative inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-neutral-100"
+          >
             Notifications
             <span
               v-if="unreadCount > 0"
-              class="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center leading-none"
-            >{{ unreadCount }}</span>
+              class="flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white"
+              >{{ unreadCount }}</span
+            >
           </NuxtLink>
         </li>
       </ul>
     </nav>
 
-    <main class="max-w-5xl mx-auto px-8 py-12">
+    <main class="mx-auto max-w-5xl px-8 py-12">
       <NuxtPage />
     </main>
   </div>
 </template>
-
 
 <style>
 * {
