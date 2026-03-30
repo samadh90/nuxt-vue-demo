@@ -1,6 +1,6 @@
 # nuxt-vue-demo
 
-A full-stack demo app built with **Nuxt 3**, **Vue 3**, and **Prisma** (SQLite). It exposes a simple Tasks CRUD API secured by a Bearer token, and a frontend to interact with it.
+A full-stack demo app built with **Nuxt 3**, **Vue 3**, **Tailwind CSS** and **Prisma** (SQLite). Features a Tasks CRUD, a Contact form, and a Notifications inbox — all secured by a Bearer token.
 
 ## Stack
 
@@ -8,25 +8,35 @@ A full-stack demo app built with **Nuxt 3**, **Vue 3**, and **Prisma** (SQLite).
 | --------- | --------------------------- |
 | Framework | Nuxt 3                      |
 | Language  | TypeScript (strict mode)    |
+| Styling   | Tailwind CSS                |
 | ORM       | Prisma (SQLite)             |
 | API auth  | Bearer token (`API_SECRET`) |
 
 ## Project structure
 
 ```
-├── pages/              # Vue pages (index, about, services, tasks)
+├── pages/
+│   ├── index.vue           # Home
+│   ├── about.vue           # About
+│   ├── services.vue        # Services
+│   ├── tasks.vue           # Tasks CRUD
+│   ├── contact.vue         # Contact form + message list
+│   └── notifications.vue   # Notifications inbox (read/reply)
 ├── composables/
-│   └── useApi.ts       # Typed fetch helpers (get, post, patch, del)
+│   └── useApi.ts           # Typed fetch helpers (get, post, patch, del)
 ├── server/
-│   ├── api/tasks/      # REST endpoints (GET, POST, PATCH, DELETE)
+│   ├── api/
+│   │   ├── tasks/          # Tasks REST endpoints
+│   │   └── contacts/       # Contacts REST endpoints
 │   ├── middleware/
-│   │   └── auth.ts     # Bearer token validation for /api/* routes
+│   │   └── auth.ts         # Bearer token validation for /api/* routes
 │   └── utils/
-│       └── prisma.ts   # Shared Prisma client instance
+│       └── prisma.ts       # Shared Prisma client instance
 ├── prisma/
-│   ├── schema.prisma   # Task model (id, title, done, createdAt, updatedAt)
+│   ├── schema.prisma       # Task + Contact models
 │   └── migrations/
-├── prisma.config.ts    # Prisma config (reads DATABASE_URL from env)
+├── prisma.config.ts        # Prisma config (reads DATABASE_URL from env)
+├── tailwind.config.ts
 └── nuxt.config.ts
 ```
 
@@ -49,7 +59,7 @@ API_SECRET="your-secret-here"
 
 ```bash
 # Run database migrations
-npx prisma migrate dev
+npm run db:migrate
 
 # Start dev server
 npm run dev
@@ -59,6 +69,8 @@ npm run dev
 
 All routes are protected by a `Authorization: Bearer <API_SECRET>` header.
 
+### Tasks
+
 | Method | Route            | Description    |
 | ------ | ---------------- | -------------- |
 | GET    | `/api/tasks`     | List all tasks |
@@ -66,11 +78,24 @@ All routes are protected by a `Authorization: Bearer <API_SECRET>` header.
 | PATCH  | `/api/tasks/:id` | Update a task  |
 | DELETE | `/api/tasks/:id` | Delete a task  |
 
+### Contacts
+
+| Method | Route               | Description           |
+| ------ | ------------------- | --------------------- |
+| GET    | `/api/contacts`     | List all messages     |
+| POST   | `/api/contacts`     | Submit a contact form |
+| PATCH  | `/api/contacts/:id` | Toggle read/unread    |
+
 ## Scripts
 
-| Command            | Description              |
-| ------------------ | ------------------------ |
-| `npm run dev`      | Start development server |
-| `npm run build`    | Build for production     |
-| `npm run preview`  | Preview production build |
-| `npm run generate` | Generate static site     |
+| Command                   | Description                      |
+| ------------------------- | -------------------------------- |
+| `npm run dev`             | Start development server         |
+| `npm run build`           | Build for production             |
+| `npm run preview`         | Preview production build         |
+| `npm run generate`        | Generate static site             |
+| `npm run db:generate`     | Regenerate Prisma client         |
+| `npm run db:migrate`      | Run Prisma migrations (dev)      |
+| `npm run db:migrate:prod` | Deploy migrations (production)   |
+| `npm run db:reset`        | Reset DB and re-apply migrations |
+| `npm run db:studio`       | Open Prisma Studio               |
