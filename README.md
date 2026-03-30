@@ -1,6 +1,6 @@
 # nuxt-vue-demo
 
-A full-stack demo app built with **Nuxt 3**, **Vue 3**, **Tailwind CSS** and **Prisma** (SQLite). Features a Tasks CRUD, a Contact form, and a Messages inbox — all secured by a Bearer token.
+A full-stack demo app built with **Nuxt 3**, **Vue 3**, **Tailwind CSS** and **Prisma** (SQLite). Features a Tasks CRUD, a Contact form, and a Messages inbox.
 
 ## Stack
 
