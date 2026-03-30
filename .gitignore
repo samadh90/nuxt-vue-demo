@@ -24,12 +24,6 @@ Thumbs.db
 .env.*
 !.env.example
 
-# Editor
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-!.vscode/launch.json
-
 # Generated / local db
 generated/
 dev.db
