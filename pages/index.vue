@@ -11,117 +11,28 @@ const features: { icon: string; title: string; description: string }[] = [
 </script>
 
 <template>
-  <div class="page-home">
-    <section class="hero">
-      <h1>Welcome to <span class="accent">NuxtDemo</span></h1>
-      <p class="subtitle">A minimal TypeScript demo built with Nuxt 3 & Vue 3.</p>
-      <div class="cta-group">
-        <NuxtLink to="/services" class="btn btn-primary">View Services</NuxtLink>
-        <NuxtLink to="/about" class="btn btn-ghost">About us</NuxtLink>
+  <div>
+    <section class="text-center pt-16 pb-12">
+      <h1 class="text-5xl font-extrabold tracking-tight mb-4">
+        Welcome to <span class="text-nuxt">NuxtDemo</span>
+      </h1>
+      <p class="text-neutral-500 text-lg mb-8">A minimal TypeScript demo built with Nuxt 3 &amp; Vue 3.</p>
+      <div class="flex gap-4 justify-center">
+        <NuxtLink to="/services" class="px-6 py-2.5 rounded-lg text-sm font-semibold bg-nuxt text-[#0f0f0f] hover:bg-nuxt-light transition-colors">View Services</NuxtLink>
+        <NuxtLink to="/about" class="px-6 py-2.5 rounded-lg text-sm font-semibold border border-neutral-700 text-neutral-300 hover:border-nuxt hover:text-nuxt transition-colors">About us</NuxtLink>
       </div>
     </section>
 
-    <section class="features">
-      <div v-for="feature in features" :key="feature.title" class="feature-card">
-        <span class="feature-icon">{{ feature.icon }}</span>
-        <h3>{{ feature.title }}</h3>
-        <p>{{ feature.description }}</p>
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16">
+      <div
+        v-for="feature in features"
+        :key="feature.title"
+        class="bg-neutral-900 border border-neutral-800 rounded-xl p-7 hover:border-nuxt transition-colors"
+      >
+        <span class="text-3xl block mb-3">{{ feature.icon }}</span>
+        <h3 class="text-white font-semibold mb-2">{{ feature.title }}</h3>
+        <p class="text-neutral-500 text-sm leading-relaxed">{{ feature.description }}</p>
       </div>
     </section>
   </div>
 </template>
-
-<style scoped>
-.hero {
-  text-align: center;
-  padding: 4rem 0 3rem;
-}
-
-h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin-bottom: 1rem;
-}
-
-.accent {
-  color: #00dc82;
-}
-
-.subtitle {
-  color: #888;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
-
-.cta-group {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.btn {
-  padding: 0.7rem 1.6rem;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.btn-primary {
-  background: #00dc82;
-  color: #0f0f0f;
-}
-
-.btn-primary:hover {
-  background: #00f090;
-}
-
-.btn-ghost {
-  border: 1px solid #333;
-  color: #ccc;
-}
-
-.btn-ghost:hover {
-  border-color: #00dc82;
-  color: #00dc82;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 4rem;
-}
-
-.feature-card {
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
-  border-radius: 12px;
-  padding: 1.8rem;
-  transition: border-color 0.2s;
-}
-
-.feature-card:hover {
-  border-color: #00dc82;
-}
-
-.feature-icon {
-  font-size: 2rem;
-  display: block;
-  margin-bottom: 0.8rem;
-}
-
-h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  color: #fff;
-}
-
-p {
-  color: #888;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-</style>

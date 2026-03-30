@@ -1,22 +1,21 @@
 <template>
-  <div>
-    <nav class="navbar">
-      <div class="nav-brand">
-        <NuxtLink to="/">NuxtDemo</NuxtLink>
-      </div>
-      <ul class="nav-links">
-        <li><NuxtLink to="/" exact-active-class="active">Home</NuxtLink></li>
-        <li><NuxtLink to="/services" active-class="active">Services</NuxtLink></li>
-        <li><NuxtLink to="/about" active-class="active">About</NuxtLink></li>
-        <li><NuxtLink to="/tasks" active-class="active">Tasks</NuxtLink></li>
+  <div class="min-h-screen bg-[#0f0f0f] text-neutral-200 font-sans">
+    <nav class="sticky top-0 z-50 flex items-center justify-between px-8 py-4 bg-neutral-900 border-b border-neutral-800">
+      <NuxtLink to="/" class="text-xl font-bold text-nuxt tracking-tight">NuxtDemo</NuxtLink>
+      <ul class="flex gap-8 list-none">
+        <li><NuxtLink to="/" exact-active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Home</NuxtLink></li>
+        <li><NuxtLink to="/services" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Services</NuxtLink></li>
+        <li><NuxtLink to="/about" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">About</NuxtLink></li>
+        <li><NuxtLink to="/tasks" active-class="!text-nuxt" class="text-neutral-400 hover:text-neutral-100 text-sm transition-colors">Tasks</NuxtLink></li>
       </ul>
     </nav>
 
-    <main class="main-content">
+    <main class="max-w-5xl mx-auto px-8 py-12">
       <NuxtPage />
     </main>
   </div>
 </template>
+
 
 <style>
 * {

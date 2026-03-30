@@ -63,43 +63,60 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
 </script>
 
 <template>
-  <div class="page-tasks">
-    <header class="page-header">
-      <h1>Task <span class="accent">Manager</span></h1>
-      <p>{{ remaining }} task{{ remaining !== 1 ? 's' : '' }} remaining</p>
+  <div>
+    <header class="mb-8">
+      <h1 class="text-4xl font-extrabold tracking-tight mb-1">Task <span class="text-nuxt">Manager</span></h1>
+      <p class="text-neutral-500 text-sm">{{ remaining }} task{{ remaining !== 1 ? 's' : '' }} remaining</p>
     </header>
 
     <!-- Create form -->
-    <form class="create-form" @submit.prevent="createTask">
+    <form class="flex gap-3 mb-8" @submit.prevent="createTask">
       <input
         v-model="newTitle"
-        class="input"
+        class="flex-1 bg-neutral-900 border border-neutral-800 rounded-lg text-neutral-200 text-sm px-4 py-2.5 outline-none focus:border-nuxt transition-colors disabled:opacity-50 placeholder-neutral-600"
         placeholder="Add a new task…"
         :disabled="creating"
       />
-      <button type="submit" class="btn btn-primary" :disabled="creating || !newTitle.trim()">
+      <button
+        type="submit"
+        class="px-5 py-2.5 rounded-lg text-sm font-semibold bg-nuxt text-[#0f0f0f] hover:bg-nuxt-light transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        :disabled="creating || !newTitle.trim()"
+      >
         {{ creating ? '…' : '+ Add' }}
       </button>
     </form>
 
     <!-- List -->
-    <ul v-if="tasks?.length" class="task-list">
-      <li v-for="task in tasks" :key="task.id" class="task-item" :class="{ done: task.done }">
+    <ul v-if="tasks?.length" class="flex flex-col gap-2">
+      <li
+        v-for="task in tasks"
+        :key="task.id"
+        class="group flex items-center gap-3 bg-neutral-900 border border-neutral-800 rounded-xl px-4 py-3.5 hover:border-neutral-700 transition-colors"
+      >
         <!-- Checkbox -->
-        <button class="checkbox" :class="{ checked: task.done }" @click="toggleDone(task)">
-          <svg v-if="task.done" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5">
+        <button
+          class="flex-shrink-0 w-[22px] h-[22px] rounded-md border border-neutral-600 bg-transparent flex items-center justify-center transition-all"
+          :class="task.done ? 'bg-nuxt border-nuxt text-[#0f0f0f]' : 'hover:border-nuxt'"
+          @click="toggleDone(task)"
+        >
+          <svg v-if="task.done" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" class="w-3 h-3">
             <path d="M3 8l3.5 3.5L13 5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
 
         <!-- Title / inline edit -->
-        <span v-if="editingId !== task.id" class="task-title" @dblclick="startEdit(task)">
+        <span
+          v-if="editingId !== task.id"
+          class="flex-1 text-sm cursor-text select-none"
+          :class="task.done ? 'line-through text-neutral-600' : 'text-neutral-200'"
+          @dblclick="startEdit(task)"
+        >
           {{ task.title }}
         </span>
         <input
           v-else
           v-model="editTitle"
-          class="input input-inline"
+          class="flex-1 bg-neutral-800 border border-neutral-700 rounded-md text-neutral-200 text-sm px-2.5 py-1 outline-none focus:border-nuxt transition-colors"
           autofocus
           @keyup.enter="saveEdit(task)"
           @keyup.escape="cancelEdit"
@@ -107,14 +124,23 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
         />
 
         <!-- Actions -->
-        <div class="task-actions">
-          <button v-if="editingId !== task.id" class="icon-btn" title="Edit" @click="startEdit(task)">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+        <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          <button
+            v-if="editingId !== task.id"
+            class="w-[30px] h-[30px] rounded-md border border-neutral-800 text-neutral-600 flex items-center justify-center hover:border-neutral-600 hover:text-neutral-300 transition-all"
+            title="Edit"
+            @click="startEdit(task)"
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5">
               <path d="M11 2l3 3-8 8H3v-3l8-8z" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <button class="icon-btn danger" title="Delete" @click="deleteTask(task.id)">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <button
+            class="w-[30px] h-[30px] rounded-md border border-neutral-800 text-neutral-600 flex items-center justify-center hover:border-red-700 hover:text-red-500 transition-all"
+            title="Delete"
+            @click="deleteTask(task.id)"
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5">
               <path d="M3 4h10M6 4V2h4v2M5 4l.5 9h5L11 4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
@@ -122,164 +148,8 @@ const remaining = computed(() => tasks.value?.filter(t => !t.done).length ?? 0)
       </li>
     </ul>
 
-    <p v-else class="empty">No tasks yet. Add one above!</p>
+    <p v-else class="text-center text-neutral-600 text-sm border border-dashed border-neutral-800 rounded-xl py-12">
+      No tasks yet. Add one above!
+    </p>
   </div>
 </template>
-
-<style scoped>
-.page-header {
-  margin-bottom: 2rem;
-}
-
-h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  margin-bottom: 0.3rem;
-}
-
-.accent { color: #00dc82; }
-
-.page-header p { color: #666; font-size: 0.9rem; }
-
-.create-form {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.input {
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
-  color: #e5e5e5;
-  font-size: 0.95rem;
-  padding: 0.65rem 1rem;
-  outline: none;
-  transition: border-color 0.2s;
-  flex: 1;
-}
-
-.input:focus { border-color: #00dc82; }
-.input:disabled { opacity: 0.5; }
-
-.input-inline {
-  flex: 1;
-  padding: 0.35rem 0.6rem;
-  font-size: 0.95rem;
-}
-
-.btn {
-  padding: 0.65rem 1.2rem;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.btn-primary {
-  background: #00dc82;
-  color: #0f0f0f;
-}
-
-.btn-primary:hover:not(:disabled) { background: #00f090; }
-.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-
-.task-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.task-item {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  background: #1a1a1a;
-  border: 1px solid #2a2a2a;
-  border-radius: 10px;
-  padding: 0.85rem 1rem;
-  transition: border-color 0.2s;
-}
-
-.task-item:hover { border-color: #333; }
-.task-item.done .task-title {
-  text-decoration: line-through;
-  color: #555;
-}
-
-.checkbox {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  border: 1.5px solid #444;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.15s;
-  padding: 0;
-}
-
-.checkbox.checked {
-  background: #00dc82;
-  border-color: #00dc82;
-  color: #0f0f0f;
-}
-
-.checkbox svg {
-  width: 13px;
-  height: 13px;
-}
-
-.task-title {
-  flex: 1;
-  font-size: 0.95rem;
-  cursor: text;
-  user-select: none;
-}
-
-.task-actions {
-  display: flex;
-  gap: 0.4rem;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.task-item:hover .task-actions { opacity: 1; }
-
-.icon-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  border: 1px solid #2a2a2a;
-  background: transparent;
-  color: #666;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: all 0.15s;
-}
-
-.icon-btn:hover { border-color: #444; color: #ccc; }
-.icon-btn.danger:hover { border-color: #e53e3e; color: #e53e3e; }
-
-.icon-btn svg { width: 14px; height: 14px; }
-
-.empty {
-  text-align: center;
-  color: #555;
-  padding: 3rem;
-  border: 1px dashed #2a2a2a;
-  border-radius: 12px;
-  font-size: 0.9rem;
-}
-</style>
