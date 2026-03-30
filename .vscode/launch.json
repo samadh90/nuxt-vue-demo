@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        // ── Nuxt Dev ──────────────────────────────────────────────────────────────
+        {
+            "name": "Nuxt Dev",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": ["run", "dev"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "killBehavior": "forceful",
+            "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+        }
+    ],
+
+    "compounds": []
+}

@@ -1,0 +1,18 @@
+{
+    "files.exclude": {
+        "**/.nuxt": true,
+        "**/.output": true
+    },
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/.nuxt": true,
+        "**/.output": true,
+        "**/dist": true
+    },
+    "files.watcherExclude": {
+        "**/.nuxt/**": true,
+        "**/.output/**": true,
+        "**/dist/**": true,
+        "**/node_modules/**": true
+    }
+}
