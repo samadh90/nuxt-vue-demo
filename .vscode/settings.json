@@ -1,5 +1,7 @@
 {
   "files.exclude": {
+    "**/node_modules": true,
+    "**/generated": true,
     "**/.nuxt": true,
     "**/.output": true
   },
@@ -12,8 +14,7 @@
   "files.watcherExclude": {
     "**/.nuxt/**": true,
     "**/.output/**": true,
-    "**/dist/**": true,
-    "**/node_modules/**": true
+    "**/dist/**": true
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,

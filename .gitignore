@@ -31,3 +31,4 @@ dev.db
 
 # Claude
 .claude/
+CONTEXT.md
